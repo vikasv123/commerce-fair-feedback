@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commerce Fair Feedback | Rainbow World School</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7fc;color:#17284b;font-family:system-ui,Segoe UI,sans-serif}
+main{max-width:720px;margin:24px auto;padding:16px}
+header,.card{border-radius:22px;padding:24px}
+header{background:linear-gradient(130deg,#102653,#2469ba);color:white;box-shadow:0 12px 28px #10265325}
+header small{color:#ffe49a;font-weight:800;letter-spacing:.1em}
+h1{font: bold clamp(32px,8vw,48px) Georgia,serif;margin:14px 0 8px}
+header p{color:#e3efff;line-height:1.5}
+.card{margin-top:18px;background:white;border:1px solid #e5eaf1;box-shadow:0 8px 22px #1735610b}
+h2{font-size:20px;margin:0 0 8px}
+.note{color:#68758c;font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce2ed;border-radius:11px;font:inherit}
+textarea{min-height:95px;resize:vertical}
+.ratings{display:flex;gap:7px}
+.rate{flex:1;padding:9px 2px;border:1px solid #e1e6ef;background:#fbfcff;border-radius:12px;cursor:pointer}
+.rate span{display:block;font-size:23px}.rate b{font-size:11px}
+.rate.selected{background:#fff4cf;border-color:#e6ae28}
+hr{border:0;border-top:1px solid #edf0f5;margin:22px 0}
+.check{display:flex;gap:8px;align-items:flex-start;color:#596984;font-size:12px;line-height:1.5;margin-top:16px}
+.check input{width:auto;margin-top:3px}
+button[type=submit]{margin-top:18px;border:0;border-radius:12px;padding:13px 18px;background:#f5bd38;color:#382700;font-weight:800;font-size:15px;cursor:pointer}
+footer{text-align:center;color:#78859a;font-size:12px;line-height:1.5;margin:18px}
+#thanks{display:none;text-align:center;padding:30px}
+#thanks div{font-size:48px}
+@media(max-width:520px){main{padding:12px}.grid{grid-template-columns:1fr}header,.card{padding:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>RAINBOW WORLD SCHOOL · BHAWARNA</small>
+  <h1>Commerce Fair<br>Feedback</h1>
+  <p>Thank you for visiting! Share your experience and help our young entrepreneurs grow.</p>
+  <p>📅 30 December 2026 &nbsp; · &nbsp; 🕙 10:00 AM onwards</p>
+</header>
+
+<section class="card" id="formCard">
+<form id="feedback" action="PASTE_APPS_SCRIPT_WEB_APP_URL_HERE"
+      method="post" target="submitFrame">
+  <h2>Who’s sharing the feedback?</h2>
+  <p class="note">Please enter the visiting parent or guardian’s details.</p>
+  <div class="grid">
+    <div><label>Parent / guardian name *</label><input name="parentName" required maxlength="80"></div>
+    <div><label>Student name *</label><input name="studentName" required maxlength="80"></div>
+    <div><label>Class / section *</label><input name="classSection" required maxlength="30" placeholder="e.g. Class 8 A"></div>
+    <div><label>Mobile or email (optional)</label><input name="contact" maxlength="100"></div>
+  </div>
+
+  <hr>
+  <h2>How was your experience?</h2>
+  <p class="note">Choose a rating from 1 (needs improvement) to 5 (excellent).</p>
+
+  <label>Overall experience *</label>
+  <div class="ratings" data-for="overall"></div><input class="ratingInput" type="hidden" name="overall" required>
+
+  <label>Welcome and ease of arrival *</label>
+  <div class="ratings" data-for="arrival"></div><input class="ratingInput" type="hidden" name="arrival" required>
+
+  <label>Student stalls and presentations *</label>
+  <div class="ratings" data-for="stalls"></div><input class="ratingInput" type="hidden" name="stalls" required>
+
+  <label>Food, Fun Zone and activities *</label>
+  <div class="ratings" data-for="activities"></div><input class="ratingInput" type="hidden" name="activities" required>
+
+  <hr>
+  <label>What was your favourite part? *</label>
+  <select name="highlight" required>
+    <option value="">Choose one</option>
+    <option>Entrepreneurship stalls</option><option>Marketing ideas</option>
+    <option>Finance and budgeting</option><option>Product showcase</option>
+    <option>Sustainable business</option><option>Food Corner</option>
+    <option>Market Vendor</option><option>Fun Zone</option>
+    <option>Cambridge Corner</option><option>Something else</option>
+  </select>
+
+  <label>One thing you loved, or an idea for next time *</label>
+  <textarea name="comments" required maxlength="1000"></textarea>
+
+  <label class="check">
+    <input type="checkbox" name="consent" value="Yes" required>
+    <span>I understand my details will be recorded by the school with this feedback.</span>
+  </label>
+
+  <button type="submit" id="send">Send my feedback →</button>
+  <p class="note" id="error"></p>
+</form>
+</section>
+
+<section class="card" id="thanks">
+  <div>🎉</div><h2>Thank you!</h2>
+  <p class="note">Your feedback has been submitted to Rainbow World School.</p>
+</section>
+
+<iframe name="submitFrame" id="submitFrame" style="display:none"></iframe>
+<footer>Your feedback helps us make future events even better.</footer>
+</main>
+<script>
+const faces=["😕","🙁","🙂","😊","🤩"];
+document.querySelectorAll(".ratings").forEach(group=>{
+  const field=document.querySelector(`[name="${group.dataset.for}"]`);
+  faces.forEach((face,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="rate";
+    b.innerHTML=`<span>${face}</span><b>${i+1}/5</b>`;
+    b.onclick=()=>{
+      field.value=i+1;
+      group.querySelectorAll(".rate").forEach(x=>x.classList.remove("selected"));
+      b.classList.add("selected");
+    };
+    group.appendChild(b);
+  });
+});
+let waiting=false;
+document.getElementById("feedback").addEventListener("submit",e=>{
+  const form=e.currentTarget;
+  if(!form.reportValidity())return;
+  if(form.action.includes("PASTE_APPS_SCRIPT_WEB_APP_URL_HERE")){
+    e.preventDefault();
+    document.getElementById("error").textContent="Apps Script URL abhi add nahi hua hai.";
+    return;
+  }
+  waiting=true;
+  document.getElementById("send").disabled=true;
+  document.getElementById("send").textContent="Sending…";
+});
+window.addEventListener("message",e=>{
+  if(!waiting||!e.data||e.data.type!=="commerce-feedback-result")return;
+  waiting=false;
+  if(e.data.ok){
+    document.getElementById("formCard").style.display="none";
+    document.getElementById("thanks").style.display="block";
+  }else{
+    document.getElementById("error").textContent=e.data.message||"Could not save. Please try again.";
+    document.getElementById("send").disabled=false;
+    document.getElementById("send").textContent="Try again →";
+  }
+});
+</script>
+</body>
+</html>
